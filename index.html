@@ -157,6 +157,11 @@
         line-height: 1.8;
       }
 
+      .hero-actions {
+        display: flex;
+        gap: 15px;
+      }
+
       .cta-button {
         display: inline-block;
         background: linear-gradient(
@@ -183,6 +188,32 @@
         box-shadow: 0 6px 20px rgba(161, 194, 189, 0.4);
       }
 
+      .cv-button {
+        display: inline-block;
+        background: linear-gradient(
+          135deg,
+          var(--bg-card),
+          var(--primary-dark)
+        );
+        color: var(--white);
+        padding: 1rem 2rem;
+        text-decoration: none;
+        border-radius: 50px;
+        font-weight: 600;
+        transition: all 0.3s ease;
+        box-shadow: 0 4px 15px rgba(161, 194, 189, 0.3);
+      }
+
+      .cv-button:hover {
+        background: linear-gradient(
+          135deg,
+          var(--primary-dark),
+          var(--bg-card)
+        );
+        transform: translateY(-2px);
+        box-shadow: 0 6px 20px rgba(161, 194, 189, 0.4);
+      }
+
       .hero-image {
         display: flex;
         justify-content: center;
@@ -190,17 +221,18 @@
       }
 
       .profile-image {
-        width: 300px;
-        height: 300px;
+        width: 400px;
+        height: 400px;
         background: linear-gradient(
           135deg,
-          var(--accent-teal),
+          var(--white),
           var(--secondary-blue)
         );
         border-radius: 50%;
         display: flex;
         align-items: center;
         justify-content: center;
+        overflow: hidden;
         color: var(--primary-dark);
         font-size: 4rem;
         font-weight: bold;
@@ -255,13 +287,9 @@
       }
 
       .about-image {
-        width: 250px;
-        height: 250px;
-        background: linear-gradient(
-          135deg,
-          var(--accent-teal),
-          var(--secondary-blue)
-        );
+        width: 400px;
+        height: 400px;
+        background: linear-gradient(135deg, var(--white), var(--accent-teal));
         border-radius: 20px;
         display: flex;
         align-items: center;
@@ -419,8 +447,15 @@
         display: flex;
         align-items: center;
         justify-content: center;
+        overflow: hidden;
         color: var(--primary-dark);
         font-size: 2rem;
+      }
+
+      #tasky,
+      #notes-app {
+        display: flex;
+        align-items: start;
       }
 
       .project-content {
@@ -454,6 +489,10 @@
 
       .project-link:hover {
         color: var(--text-primary);
+      }
+
+      #demo-link {
+        pointer-events: none;
       }
 
       /* Education Section */
@@ -499,7 +538,7 @@
       }
 
       .contact-form {
-        background: var(--white);
+        background: var(--accent-teal);
         padding: 2rem;
         border-radius: 15px;
         box-shadow: 0 5px 20px var(--shadow);
@@ -520,7 +559,8 @@
       .form-group textarea {
         width: 100%;
         padding: 0.8rem;
-        border: 2px solid var(--accent-teal);
+        background-color: var(--accent-teal);
+        border: 2px solid var(--secondary-blue);
         border-radius: 8px;
         font-size: 1rem;
         transition: border-color 0.3s ease;
@@ -529,7 +569,7 @@
       .form-group input:focus,
       .form-group textarea:focus {
         outline: none;
-        border-color: var(--secondary-blue);
+        border-color: var(--primary-dark);
       }
 
       .submit-btn {
@@ -556,11 +596,12 @@
       }
 
       .contact-item {
-        background: var(--white);
+        background: var(--accent-teal);
         padding: 1.5rem;
         border-radius: 15px;
         box-shadow: 0 5px 20px var(--shadow);
         text-align: center;
+        transition: all 0.3s ease;
       }
 
       .contact-item h3 {
@@ -569,7 +610,11 @@
       }
 
       .contact-item p {
-        color: var(--secondary-blue);
+        color: var(--primary-dark);
+      }
+
+      .contact-item:hover {
+        scale: 1.05;
       }
 
       .social-links {
@@ -583,7 +628,7 @@
         display: inline-block;
         width: 50px;
         height: 50px;
-        background: var(--accent-teal);
+        background: var(--white);
         color: var(--primary-dark);
         border-radius: 50%;
         display: flex;
@@ -596,7 +641,6 @@
 
       .social-link:hover {
         background: var(--secondary-blue);
-        color: var(--white);
         transform: translateY(-2px);
       }
 
@@ -727,10 +771,23 @@
             integrating machine learning modules to create intelligent and
             seamless solutions.
           </p>
-          <a href="#contact" class="cta-button">Get In Touch</a>
+          <div class="hero-actions">
+            <a href="#contact" class="cta-button">Get In Touch</a>
+            <a
+              href="https://drive.google.com/file/d/14WByzGRDIxsFGPaGy6tVSaVoGwdqc72M/view?usp=sharing"
+              class="cv-button"
+              target="_blank"
+              >Download Resume</a
+            >
+          </div>
         </div>
         <div class="hero-image">
-          <div class="profile-image">MB</div>
+          <div class="profile-image">
+            <img
+              src="Images/profile-photo.png"
+              alt="Profile Image"
+              style="width: 350px" />
+          </div>
         </div>
       </div>
     </section>
@@ -740,7 +797,12 @@
       <div class="container">
         <h2 class="section-title fade-in">About Me</h2>
         <div class="about-content">
-          <div class="about-image fade-in">MB</div>
+          <div class="about-image fade-in">
+            <img
+              src="Images/flutter_2.png"
+              alt="Flutter Image"
+              style="width: 400px" />
+          </div>
           <div class="about-text fade-in">
             <p>
               I'm a passionate Flutter Developer and Data Science student
@@ -895,7 +957,12 @@
         <h2 class="section-title fade-in">Projects</h2>
         <div class="projects-grid">
           <div class="project-card fade-in">
-            <div class="project-image">🏠</div>
+            <div class="project-image">
+              <img
+                src="Images/fridge-image.jpg"
+                alt="Fridge Image"
+                width="100%" />
+            </div>
             <div class="project-content">
               <h3 class="project-title">IoT Smart Fridge</h3>
               <p class="project-description">
@@ -909,15 +976,16 @@
                 <span class="tech-item">HiveMQ</span>
                 <span class="tech-item">PlatformIO</span>
               </div>
-              <div class="project-links">
-                <a href="#" class="project-link">GitHub →</a>
-                <a href="#" class="project-link">Demo →</a>
-              </div>
             </div>
           </div>
 
           <div class="project-card fade-in">
-            <div class="project-image">📝</div>
+            <div class="project-image" id="notes-app">
+              <img
+                src="Images/notes-app-preview.png"
+                alt="Notes App Preview"
+                width="100%" />
+            </div>
             <div class="project-content">
               <h3 class="project-title">Notes App</h3>
               <p class="project-description">
@@ -931,14 +999,24 @@
                 <span class="tech-item">Local Storage</span>
               </div>
               <div class="project-links">
-                <a href="#" class="project-link">GitHub →</a>
-                <a href="#" class="project-link">Demo →</a>
+                <a
+                  href="https://github.com/MoBakr99/Simple-Note-App"
+                  class="project-link"
+                  target="_blank"
+                  >GitHub →</a
+                >
+                <a href="#" class="project-link" id="demo-link">Demo →</a>
               </div>
             </div>
           </div>
 
           <div class="project-card fade-in">
-            <div class="project-image">💬</div>
+            <div class="project-image">
+              <img
+                src="Images/feedback-app-preview.png"
+                alt="Feedback App Preview"
+                width="100%" />
+            </div>
             <div class="project-content">
               <h3 class="project-title">Feedback App</h3>
               <p class="project-description">
@@ -952,14 +1030,24 @@
                 <span class="tech-item">Form Validation</span>
               </div>
               <div class="project-links">
-                <a href="#" class="project-link">GitHub →</a>
-                <a href="#" class="project-link">Demo →</a>
+                <a
+                  href="https://github.com/MoBakr99/Simple-Feedback-App"
+                  class="project-link"
+                  target="_blank"
+                  >GitHub →</a
+                >
+                <a href="#" class="project-link" id="demo-link">Demo →</a>
               </div>
             </div>
           </div>
 
           <div class="project-card fade-in">
-            <div class="project-image">✅</div>
+            <div class="project-image" id="tasky">
+              <img
+                src="Images/tasky-app-preview.jpg"
+                alt="Tasky Preview"
+                width="100%" />
+            </div>
             <div class="project-content">
               <h3 class="project-title">Tasky - To-Do App</h3>
               <p class="project-description">
@@ -973,8 +1061,13 @@
                 <span class="tech-item">User Profiles</span>
               </div>
               <div class="project-links">
-                <a href="#" class="project-link">GitHub →</a>
-                <a href="#" class="project-link">Demo →</a>
+                <a
+                  href="https://github.com/MoBakr99/tasky"
+                  class="project-link"
+                  target="_blank"
+                  >GitHub →</a
+                >
+                <a href="#" class="project-link" id="demo-link">Demo →</a>
               </div>
             </div>
           </div>
@@ -1029,15 +1122,22 @@
           </div>
 
           <div class="contact-info fade-in">
-            <div class="contact-item">
-              <h3>Email</h3>
-              <p>mobakr99x@gmail.com</p>
-            </div>
+            <a href="mailto:mobakr99x@gmail.com" style="text-decoration: none">
+              <div class="contact-item">
+                <h3>Email</h3>
+                <p>mobakr99x@gmail.com</p>
+              </div>
+            </a>
 
-            <div class="contact-item">
-              <h3>Phone</h3>
-              <p>+201557953410</p>
-            </div>
+            <a
+              href="https://wa.me/201557953410"
+              target="_blank"
+              style="text-decoration: none">
+              <div class="contact-item">
+                <h3>Phone</h3>
+                <p>+201557953410</p>
+              </div>
+            </a>
 
             <div class="contact-item">
               <h3>Location</h3>
@@ -1047,9 +1147,36 @@
             <div class="contact-item">
               <h3>Follow Me</h3>
               <div class="social-links">
-                <a href="#" class="social-link" title="LinkedIn">in</a>
-                <a href="#" class="social-link" title="GitHub">🐱</a>
-                <a href="#" class="social-link" title="Portfolio">🌐</a>
+                <a
+                  href="https://www.linkedin.com/in/mobakr99/"
+                  class="social-link"
+                  title="LinkedIn"
+                  target="_blank"
+                  ><img
+                    src="Images/linkedin.png"
+                    alt="LinkedIn Logo"
+                    style="width: 40px"
+                /></a>
+                <a
+                  href="https://github.com/MoBakr99"
+                  class="social-link"
+                  title="GitHub"
+                  target="_blank"
+                  ><img
+                    src="Images/GitHub.svg"
+                    alt="GitHub Logo"
+                    style="width: 40px"
+                /></a>
+                <a
+                  href="https://wa.me/201557953410"
+                  class="social-link"
+                  title="Whatsapp"
+                  target="_blank"
+                  ><img
+                    src="Images/whatsapp-logo.png"
+                    alt="Whatsapp Logo"
+                    style="width: 60px"
+                /></a>
               </div>
             </div>
           </div>
